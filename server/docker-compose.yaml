@@ -16,6 +16,7 @@ services:
         condition: service_started
       memgraph:
         condition: service_started
+    restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1
       # Explicitly set providers (though main.py defaults will handle this if updated correctly)
@@ -34,6 +35,7 @@ services:
       - qdrant_data:/qdrant/storage
     networks:
       - mem0_network
+    restart: unless-stopped
 
   memgraph:
     image: memgraph/memgraph-mage:latest
@@ -48,6 +50,7 @@ services:
       - .env
     networks:
       - mem0_network
+    restart: unless-stopped
 
 volumes:
   qdrant_data:
