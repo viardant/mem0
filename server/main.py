@@ -86,7 +86,10 @@ DEFAULT_CONFIG = {
     "vector_store": get_vector_store_config(),
     "graph_store": get_graph_store_config(),
     "llm": {"provider": "openai", "config": {"api_key": OPENAI_API_KEY, "temperature": 0.2, "model": OPENAI_MODEL}},
-    "embedder": {"provider": "openai", "config": {"api_key": OPENAI_API_KEY, "model": "text-embedding-3-small"}},
+    "embedder": {
+        "provider": "openai",
+        "config": {"api_key": OPENAI_API_KEY, "model": "text-embedding-3-small", "embedding_dims": 1536},
+    },
     "history_db_path": HISTORY_DB_PATH,
 }
 

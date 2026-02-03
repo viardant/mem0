@@ -1,6 +1,7 @@
 
 services:
   mem0:
+    container_name: mem0-api-server
     build:
       context: ..
       dockerfile: server/Dockerfile
