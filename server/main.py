@@ -33,9 +33,26 @@ MEMGRAPH_PASSWORD = os.environ.get("MEMGRAPH_PASSWORD", "mem0graph")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
 HISTORY_DB_PATH = os.environ.get("HISTORY_DB_PATH", "/app/history/history.db")
 
-DEFAULT_CONFIG = {
-    "version": "v1.1",
-    "vector_store": {
+
+QDRANT_HOST = os.environ.get("QDRANT_HOST", "qdrant")
+QDRANT_PORT = os.environ.get("QDRANT_PORT", "6333")
+QDRANT_COLLECTION = os.environ.get("QDRANT_COLLECTION", "mem0")
+
+VECTOR_STORE_PROVIDER = os.environ.get("VECTOR_STORE_PROVIDER", "pgvector")
+GRAPH_STORE_PROVIDER = os.environ.get("GRAPH_STORE_PROVIDER", "neo4j")
+
+
+def get_vector_store_config():
+    if VECTOR_STORE_PROVIDER == "qdrant":
+        return {
+            "provider": "qdrant",
+            "config": {
+                "collection_name": QDRANT_COLLECTION,
+                "host": QDRANT_HOST,
+                "port": int(QDRANT_PORT),
+            },
+        }
+    return {
         "provider": "pgvector",
         "config": {
             "host": POSTGRES_HOST,
@@ -45,11 +62,29 @@ DEFAULT_CONFIG = {
             "password": POSTGRES_PASSWORD,
             "collection_name": POSTGRES_COLLECTION_NAME,
         },
-    },
-    "graph_store": {
+    }
+
+
+def get_graph_store_config():
+    if GRAPH_STORE_PROVIDER == "memgraph":
+        return {
+            "provider": "memgraph",
+            "config": {
+                "url": MEMGRAPH_URI,
+                "username": MEMGRAPH_USERNAME,
+                "password": MEMGRAPH_PASSWORD,
+            },
+        }
+    return {
         "provider": "neo4j",
         "config": {"url": NEO4J_URI, "username": NEO4J_USERNAME, "password": NEO4J_PASSWORD},
-    },
+    }
+
+
+DEFAULT_CONFIG = {
+    "version": "v1.1",
+    "vector_store": get_vector_store_config(),
+    "graph_store": get_graph_store_config(),
     "llm": {"provider": "openai", "config": {"api_key": OPENAI_API_KEY, "temperature": 0.2, "model": "gpt-4.1-nano-2025-04-14"}},
     "embedder": {"provider": "openai", "config": {"api_key": OPENAI_API_KEY, "model": "text-embedding-3-small"}},
     "history_db_path": HISTORY_DB_PATH,
